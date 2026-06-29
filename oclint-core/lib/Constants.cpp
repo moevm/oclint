@@ -4,7 +4,7 @@ using namespace oclint;
 
 std::string Constants::version()
 {
-    return "24.11";
+    return "26.02";
 }
 
 std::string Constants::homepage()

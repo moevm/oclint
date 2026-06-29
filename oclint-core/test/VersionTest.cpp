@@ -8,7 +8,7 @@ using namespace oclint;
 
 TEST(VersionTest, VersionString)
 {
-    EXPECT_THAT(Constants::version(), StrEq("24.11"));
+    EXPECT_THAT(Constants::version(), StrEq("26.02"));
 }
 
 TEST(VersionTest, HomepageString)

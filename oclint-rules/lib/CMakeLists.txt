@@ -7,4 +7,4 @@ SET (AbstractSource
     AbstractSourceCodeReaderRule.cpp
 )
 
-ADD_LIBRARY(OCLintAbstractRule ${AbstractSource})
+ADD_LIBRARY(OCLintAbstractRule SHARED ${AbstractSource})

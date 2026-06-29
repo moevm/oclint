@@ -1,4 +1,4 @@
-ADD_LIBRARY(OCLintCore
+ADD_LIBRARY(OCLintCore SHARED
     AbstractResults.cpp
     Constants.cpp
     ResultCollector.cpp
@@ -10,7 +10,7 @@ ADD_LIBRARY(OCLintCore
     ViolationSet.cpp
     )
 
-ADD_LIBRARY(OCLintRuleSet
+ADD_LIBRARY(OCLintRuleSet SHARED
     RuleConfiguration.cpp
     RuleSet.cpp
     )

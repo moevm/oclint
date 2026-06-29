@@ -1,4 +1,4 @@
-ADD_LIBRARY(OCLintDriver
+ADD_LIBRARY(OCLintDriver SHARED
     CompilerInstance.cpp
     ConfigFile.cpp
     DiagnosticDispatcher.cpp

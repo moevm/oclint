@@ -54,32 +54,16 @@ ELSE()
     FIND_PACKAGE(LLVM REQUIRED CONFIG)
 ENDIF()
 
+FIND_PACKAGE(Clang CONFIG)
+SET(CLANG_LIBRARIES ${REQ_CLANG_LIBRARIES})
+
 INCLUDE_DIRECTORIES( ${LLVM_INCLUDE_DIRS} )
-LINK_DIRECTORIES( ${LLVM_LIBRARY_DIRS} )
 ADD_DEFINITIONS( ${LLVM_DEFINITIONS} )
 
 STRING(REGEX MATCH "[0-9]+\\.[0-9]+(\\.[0-9]+)?" LLVM_VERSION_RELEASE ${LLVM_PACKAGE_VERSION})
 
 MESSAGE(STATUS "Found LLVM LLVM_PACKAGE_VERSION: ${LLVM_PACKAGE_VERSION} - LLVM_VERSION_RELEASE: ${LLVM_VERSION_RELEASE}")
 MESSAGE(STATUS "Using LLVMConfig.cmake in: ${LLVM_DIR}")
-LLVM_MAP_COMPONENTS_TO_LIBNAMES(REQ_LLVM_LIBRARIES asmparser bitreader instrumentation mcparser option support frontendopenmp windowsdriver frontendhlsl)
-
-SET(CLANG_LIBRARIES
-    clangToolingCore
-    clangTooling
-    clangFrontend
-    clangDriver
-    clangSerialization
-    clangParse
-    clangSema
-    clangAnalysis
-    clangEdit
-    clangASTMatchers
-    clangAST
-    clangLex
-    clangSupport
-    clangAPINotes
-    clangBasic)
 
 IF(TEST_BUILD)
     ENABLE_TESTING()

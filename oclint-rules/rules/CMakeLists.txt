@@ -13,10 +13,6 @@ MACRO(build_dynamic_rule name)
     TARGET_LINK_LIBRARIES(${name}Rule OCLintAbstractRule)
 
     TARGET_LINK_LIBRARIES(${name}Rule
-        clangASTMatchers
-    ) # TODO: might be redundant
-
-    TARGET_LINK_LIBRARIES(${name}Rule
         OCLintMetric
         OCLintHelper
         OCLintUtil
@@ -25,8 +21,8 @@ MACRO(build_dynamic_rule name)
 
     IF (${CMAKE_SYSTEM_NAME} MATCHES "FreeBSD")
         TARGET_LINK_LIBRARIES(${name}Rule
-            ${CLANG_LIBRARIES}
-            ${REQ_LLVM_LIBRARIES}
+            clang-cpp
+            ${LLVM_LIBRARIES}
             OCLintRuleSet
         )
     ENDIF()

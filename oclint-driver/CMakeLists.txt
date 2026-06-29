@@ -29,15 +29,9 @@ TARGET_LINK_LIBRARIES(oclint-${OCLINT_VERSION_RELEASE}
     OCLintDriver
     OCLintRuleSet
     OCLintCore
-    clangStaticAnalyzerFrontend
-    clangStaticAnalyzerCheckers
-    clangStaticAnalyzerCore
-    clangRewriteFrontend
-    clangRewrite
-    clangCrossTU
-    clangIndex
-    ${CLANG_LIBRARIES}
-    ${REQ_LLVM_LIBRARIES}
+    clang-cpp
+    LLVM                    
+    ${LLVM_LIBRARIES}
     ${CMAKE_DL_LIBS}
     )
 
@@ -57,13 +51,6 @@ IF(DOC_GEN_BUILD)
         OCLintDriver
         OCLintRuleSet
         OCLintCore
-        clangStaticAnalyzerFrontend
-        clangStaticAnalyzerCheckers
-        clangStaticAnalyzerCore
-        clangRewriteFrontend
-        clangRewrite
-        ${CLANG_LIBRARIES}
-        ${REQ_LLVM_LIBRARIES}
         ${CMAKE_DL_LIBS}
         )
 ENDIF()
